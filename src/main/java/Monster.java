@@ -1,10 +1,10 @@
 import zero.Actor;
 import javafx.scene.image.Image;
 
-public class Basket extends Actor {
+public class Monster extends Actor {
     private final double speed = 390;
 
-    public Basket(Image image, double x, double y) {
+    public Monster(Image image, double x, double y) {
         super(image, x, y);
         setSize(150, 96);
     }
