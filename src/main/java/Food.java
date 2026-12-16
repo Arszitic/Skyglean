@@ -2,11 +2,11 @@ import zero.Actor;
 import zero.Color;
 
 public class Food extends Actor {
-    private final double fallSpeed = 120;
+    private final double fallSpeed = 180;
 
     public Food(double x, double y) {
         super(x, y);
-        setSize(30, 30);
+        setSize(45, 45);
     }
 
     @Override protected void onUpdate(double seconds) {

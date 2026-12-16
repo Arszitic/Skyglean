@@ -1,19 +1,27 @@
-import zero.Color;
+import zero.Actor;
 import zero.GameApp;
 import zero.Key;
+
 
 public class Main extends GameApp {
     private Basket basket;
     private Food food;
+    private Actor background;
 
     @Override public void settings() {
-        size(640, 400);
+        size(960, 600);
     }
 
     @Override public void setup() {
-        basket = new Basket(320, 365);
-        food = new Food(320, -20);
-    }
+        var backgroundImage = loadImage("/Background.png");
+        background = new Actor(backgroundImage, width() / 2.0, height() / 2.0);
+        background.setSize(width(), height());
+
+        var basketImage = loadImage("/Basket.png");
+        basket = new Basket(basketImage, width() / 2.0, height() - 55);
+
+        food = new Food(60 + Math.random() * (width() - 90), -30);
+}
 
     @Override public void update(double seconds) {
         int direction = 0;
@@ -22,15 +30,15 @@ public class Main extends GameApp {
         basket.steer(direction, seconds, width());
 
         food.update(seconds);
-        if (food.y() > height() + 20) {
-            food.setPosition(30 + Math.random() * (width() - 60), -20);
+        if (food.y() > height() + 40) {
+            food.setPosition(45 + Math.random() * (width() - 90), -30);
         }
     }
 
     @Override public void draw() {
-        background(Color.rgb(240, 248, 255));
-        food.draw(this);
-        basket.draw(this);
+    background.draw(this);
+    food.draw(this);
+    basket.draw(this);
     }
 
     public static void main(String[] args) { launch(args); }
