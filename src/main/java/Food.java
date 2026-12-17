@@ -1,20 +1,36 @@
+import javafx.scene.image.Image;
 import zero.Actor;
-import zero.Color;
+import zero.SpriteAnimation;
 
 public class Food extends Actor {
     private final double fallSpeed = 180;
+    private final Image[] goodFoods;
+    private final SpriteAnimation garlic;
+    private boolean good = true;
 
-    public Food(double x, double y) {
-        super(x, y);
-        setSize(45, 45);
+    public Food(Image[] goodFoods, SpriteAnimation garlic, double canvasWidth) {
+        super(0, 0);
+        this.goodFoods = goodFoods;
+        this.garlic = garlic;
+        respawn(canvasWidth);
+    }
+
+    public boolean isGood() { return good; }
+
+    public void respawn(double canvasWidth) {
+        good = Math.random() < 0.7;
+        if (good) {
+            Image pick = goodFoods[(int) (Math.random() * goodFoods.length)];
+            setImage(pick);
+            setSize(pick.getWidth(), pick.getHeight());
+        } else {
+            setImage(garlic);
+            setSize(48, 48);
+        }
+        setPosition(30 + Math.random() * (canvasWidth - 60), -30);
     }
 
     @Override protected void onUpdate(double seconds) {
         move(0, fallSpeed * seconds);
-    }
-
-    @Override public void draw() {
-        fill(Color.rgb(37, 221, 56));
-        rect(-width() / 2, -height() / 2, width(), height());
     }
 }
